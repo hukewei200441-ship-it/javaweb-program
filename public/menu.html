@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外卖网站 - 菜单</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-image: url('images/background.jpg'); /* 背景图片 */
+            background-size: cover;  /* 背景图片充满并覆盖整个屏幕 */
+            background-position: center;  /* 背景图片居中对齐 */
+            background-repeat: no-repeat; /* 背景图片不重复 */
+            background-attachment: fixed;  /* 背景图片固定，不随内容滚动 */
+        }
+        header {
+            background-color: rgba(255, 111, 97, 0.9); /* 半透明背景 */
+            padding: 15px 20px;
+            color: white;
+            z-index: 1; /* 确保导航栏在背景图片之上 */
+            position: relative;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        nav ul li {
+            display: inline;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            position: relative;
+            z-index: 1; /* 确保搜索框在背景图片之上 */
+        }
+        .search-box input[type="text"] {
+            width: 60%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            flex-grow: 1;
+            margin-top: 25vh; /* 向下移动1/4个屏幕高度 */
+            background: rgba(255, 255, 255, 0.8); /* 半透明背景 */
+            border-radius: 8px;
+            z-index: 1; /* 确保菜单在背景图片之上 */
+            position: relative;
+        }
+        .menu-item {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 300px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            background: white; /* 确保菜单项背景为白色 */
+        }
+        .menu-item:hover {
+            transform: scale(1.05);
+        }
+        .menu-item img {
+            width: 100%;
+            height: auto;
+        }
+        .menu-item-content {
+            padding: 15px;
+        }
+        .menu-item-content h3 {
+            margin: 0 0 10px;
+            font-size: 1.5em;
+        }
+        .menu-item-content p {
+            margin: 5px 0;
+            font-size: 1em;
+        }
+        .menu-item-content .price {
+            color: #f76b1c;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .menu-item-content .rating {
+            color: #ffaa00;
+            font-size: 1em;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            width: 100%;
+            font-size: 1em;
+            z-index: 1; /* 确保页脚在背景图片之上 */
+        }
+        .suggestions {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 60%;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            top: 35px;
+            left: 0;
+            right: 0;
+            margin: auto;
+        }
+        .suggestions div {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .suggestions div:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="menu.html">菜单</a></li>
+                <li><a href="cart.html">购物车</a></li>
+                <li><a href="my-orders.html">订单</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="search-box">
+        <input type="text" placeholder="搜索商家或菜品" id="searchInput">
+        <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <main class="menu" id="menu">
+        <div class="menu-item" data-name="福滋味" data-dish="麻辣香锅">
+            <a href="shop1.html">
+                <img src="images/restaurant1.jpg" alt="福滋味">
+                <div class="menu-item-content">
+                    <h3>福滋味</h3>
+                    <p>推荐菜品：麻辣香锅</p>
+                    <p class="price">￥45</p>
+                    <p class="rating">评价：★★★★☆</p>
+                </div>
+            </a>
+        </div>
+        <div class="menu-item" data-name="味汇江山" data-dish="宫保鸡丁">
+            <a href="shop2.html">
+                <img src="images/restaurant2.jpg" alt="味汇江山">
+                <div class="menu-item-content">
+                    <h3>味汇江山</h3>
+                    <p>推荐菜品：宫保鸡丁</p>
+                    <p class="price">￥30</p>
+                    <p class="rating">评价：★★★☆☆</p>
+                </div>
+            </a>
+        </div>
+        <div class="menu-item" data-name="五谷丰登" data-dish="毛血旺">
+            <a href="shop3.html">
+                <img src="images/restaurant3.jpg" alt="五谷丰登">
+                <div class="menu-item-content">
+                    <h3>五谷丰登</h3>
+                    <p>推荐菜品：毛血旺</p>
+                    <p class="price">￥90</p>
+                    <p class="rating">评价：★★★★☆</p>
+                </div>
+            </a>
+        </div>
+        <div class="menu-item" data-name="食香苑" data-dish="黔江鸡杂">
+            <a href="shop4.html">
+                <img src="images/restaurant4.jpg" alt="食香苑">
+                <div class="menu-item-content">
+                    <h3>食香苑</h3>
+                    <p>推荐菜品：黔江鸡杂</p>
+                    <p class="price">￥50</p>
+                    <p class="rating">评价：★★★★☆</p>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 外卖网站. 版权所有.</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+
+        if (!user) {
+            alert('请先登录！');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        const suggestions = document.getElementById('suggestions');
+
+        const dishes = [
+            { name: "福滋味", dish: "麻辣香锅", url: "shop1.html", details: "dish-detail.html?name=麻辣香锅&price=45&image=images/dish1.jpg&description=美味可口的麻辣香锅，适合多人共享。" },
+            { name: "福滋味", dish: "鱼香肉丝", url: "shop1.html", details: "dish-detail.html?name=鱼香肉丝&price=30&image=images/dish2.jpg&description=经典川菜，酸甜可口。" },
+            { name: "味汇江山", dish: "宫保鸡丁", url: "shop2.html", details: "dish-detail.html?name=宫保鸡丁&price=30&image=images/dish3.jpg&description=四川风味的宫保鸡丁，辣中带甜。" },
+            { name: "味汇江山", dish: "水煮鱼", url: "shop2.html", details: "dish-detail.html?name=水煮鱼&price=35&image=images/dish4.jpg&description=传统淮扬菜，口感嫩滑。" },
+            { name: "五谷丰登", dish: "毛血旺", url: "shop3.html", details: "dish-detail.html?name=毛血旺&price=90&image=images/dish5.jpg&description=麻辣鲜香的毛血旺，让你欲罢不能。" },
+            { name: "五谷丰登", dish: "辣子鸡", url: "shop3.html", details: "dish-detail.html?name=辣子鸡&price=80&image=images/dish6.jpg&description=香脆可口的辣子鸡，是你不容错过的美味。" },
+            { name: "食香苑", dish: "黔江鸡杂", url: "shop4.html", details: "dish-detail.html?name=黔江鸡杂&price=50&image=images/dish7.jpg&description=鲜香的黔江鸡杂，带给你不一样的味觉体验。" },
+            { name: "食香苑", dish: "酸菜鱼", url: "shop4.html", details: "dish-detail.html?name=酸菜鱼&price=60&image=images/dish8.jpg&description=酸辣开胃的酸菜鱼，吃上一口回味无穷。" },
+        ];
+
+        searchInput.addEventListener('input', function() {
+            const query = searchInput.value.toLowerCase();
+            suggestions.innerHTML = '';
+
+            if (query.length > 0) {
+                dishes.forEach(function(item) {
+                    const name = item.name.toLowerCase();
+                    const dish = item.dish.toLowerCase();
+
+                    if (name.includes(query) || dish.includes(query)) {
+                        const suggestion = document.createElement('div');
+                        suggestion.textContent = name + ' - ' + dish;
+                        suggestion.addEventListener('click', function() {
+                            window.location.href = item.details;
+                        });
+                        suggestions.appendChild(suggestion);
+                    }
+                });
+                suggestions.style.display = 'block';
+            } else {
+                suggestions.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!searchInput.contains(event.target) && !suggestions.contains(event.target)) {
+                suggestions.style.display = 'none';
+            }
+        });
+    });
+    </script>
+</body>
+</html>

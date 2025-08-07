@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外卖网站 - 首页</title>
+    <!-- 引入 Google Fonts 支持的中文字体 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&display=swap">
+    <!-- 引入 Swiper 的 CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <style>
+        body {
+            font-family: 'ZCOOL KuaiLe', 'ZCOOL XiaoWei', Arial, sans-serif;
+            line-height: 1.6;
+            background-image: url('images/background.jpg'); /* 背景图片 */
+            background-size: cover;  /* 背景图片充满并覆盖整个屏幕 */
+            background-position: center;  /* 背景图片居中对齐 */
+            background-repeat: no-repeat; /* 背景图片不重复 */
+            background-attachment: fixed;  /* 背景图片固定，不随内容滚动 */
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: rgba(51, 51, 51, 0.9); /* 半透明背景 */
+            color: #fff;
+            padding: 1rem 0;
+            position: relative;
+            z-index: 1;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'ZCOOL KuaiLe', 'ZCOOL XiaoWei', Arial, sans-serif;
+        }
+        h1 {
+            font-family: 'ZCOOL KuaiLe', Arial, sans-serif;
+        }
+        h2, h3, h4, h5, h6 {
+            font-family: 'ZCOOL XiaoWei', Arial, sans-serif;
+        }
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.8); /* 半透明白色背景 */
+            border-radius: 8px;
+        }
+        .hot-items, .ads {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .hot-items h2, .ads h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .shop {
+            margin-bottom: 35px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .shop h1 {
+            font-size: 1.5rem;
+            margin: 0 0 10px;
+            color: #333;
+        }
+        .shop-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .shop-info p {
+            margin: 5px 0;
+        }
+        .shop .rating {
+            color: #f39c12;
+        }
+        .shop-content {
+            display: flex;
+            gap: 20px;
+        }
+        .shop-details {
+            flex: 1;
+        }
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex: 1; /* 菜品列表占满剩余空间 */
+        }
+        .menu-item {
+            display: flex;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .menu-item img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+        .menu-item-content {
+            padding: 10px;
+            flex: 1;
+        }
+        .menu-item-content h3 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        .menu-item-content p {
+            margin: 0 0 10px;
+        }
+        .price {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .add-to-cart {
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            align-self: flex-end;
+        }
+        .add-to-cart:hover {
+            background: #2ecc71;
+        }
+        .quantity-input {
+            width: 50px;
+            margin-right: 10px;
+        }
+        .carousel-container {
+            display: flex;
+            justify-content: center;
+        }
+        .carousel {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .carousel img {
+            width: 100%;
+            max-width: 100%; /* 限制图片最大宽度为背景框的宽度 */
+            max-height: 300px; /* 限制图片最大高度为300px */
+            height: auto; /* 自动调整高度 */
+            object-fit: cover; /* 保持图片比例 */
+            border-radius: 8px;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: #333;
+        }
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background: rgba(51, 51, 51, 0.9); /* 半透明背景 */
+            color: #fff;
+            position: relative;
+            width: 100%;
+            bottom: 0;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="menu.html">菜单</a></li>
+                <li><a href="cart.html">购物车</a></li>
+                <li><a href="my-orders.html">订单</a></li>
+                <li id="profile-link" style="display: none;"><a href="profile.html">个人中心</a></li>
+                <li id="login-link"><a href="login.html">登录</a></li>
+                <li id="register-link"><a href="register.html">注册</a></li>
+                <li id="logout-link" style="display: none;"><a href="#" onclick="logout()">登出</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h1>欢迎来到外卖网站</h1>
+            <div class="hot-items">
+                <h2>热门商家/菜品推荐</h2>
+                <!-- 福滋味 -->
+                <div class="shop">
+                    <div class="shop-info">
+                        <div>
+                            <h1>福滋味</h1>
+                            <p>地址: XX路XX号</p>
+                            <p>联系电话: 123-456-7890</p>
+                            <p>营业时间: 10:00 - 22:00</p>
+                        </div>
+                        <p class="rating">评价：★★★★☆</p>
+                    </div>
+                    <div class="shop-content">
+                        <div class="shop-details">
+                            <p>商家详情：</p>
+                            <p>福滋味以其麻辣香锅和鱼香肉丝闻名。店内菜品选用新鲜食材，搭配秘制香料，为顾客提供正宗的川菜体验。无论是家庭聚餐还是朋友聚会，这里都是一个不错的选择。</p>
+                            <p>特色服务：</p>
+                            <ul>
+                                <li>提供在线预订和外卖服务</li>
+                                <li>有免费WiFi</li>
+                                <li>店内环境优雅，适合小型聚会和约会</li>
+                            </ul>
+                            <p>顾客评价：</p>
+                            <ul>
+                                <li>“麻辣香锅非常好吃，分量足，值得推荐！” - 张先生</li>
+                                <li>“店内环境优雅，服务也很周到。” - 李女士</li>
+                                <li>“鱼香肉丝口味正宗，价格也公道。” - 王先生</li>
+                            </ul>
+                        </div>
+                        <div class="menu">
+                            <div class="menu-item">
+                                <img src="images/dish1.jpg" alt="麻辣香锅">
+                                <div class="menu-item-content">
+                                    <h3>麻辣香锅</h3>
+                                    <p>美味可口的麻辣香锅，适合多人共享。</p>
+                                    <p class="price">￥45</p>
+                                    <label>数量: <input type="number" class="quantity-input" value="1" min="1" id="quantity1"></label>
+                                    <button class="add-to-cart" onclick="addToCart('麻辣香锅', 45, 'images/dish1.jpg', document.getElementById('quantity1').value)">加入购物车</button>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <img src="images/dish2.jpg" alt="鱼香肉丝">
+                                <div class="menu-item-content">
+                                    <h3>鱼香肉丝</h3>
+                                    <p>经典川菜，酸甜可口。</p>
+                                    <p class="price">￥30</p>
+                                    <label>数量: <input type="number" class="quantity-input" value="1" min="1" id="quantity2"></label>
+                                    <button class="add-to-cart" onclick="addToCart('鱼香肉丝', 30, 'images/dish2.jpg', document.getElementById('quantity2').value)">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 味汇江山 -->
+                <div class="shop">
+                    <div class="shop-info">
+                        <div>
+                            <h1>味汇江山</h1>
+                            <p>地址: YY路YY号</p>
+                            <p>联系电话: 987-654-3210</p>
+                            <p>营业时间: 11:00 - 23:00</p>
+                        </div>
+                        <p class="rating">评价：★★★★★</p>
+                    </div>
+                    <div class="shop-content">
+                        <div class="shop-details">
+                            <p>商家详情：</p>
+                            <p>味汇江山主推宫保鸡丁和水煮鱼，以其独特的风味和丰富的口感深受顾客喜爱。这里的每一道菜都经过精心烹制，力求每一口都能带给您惊喜。</p>
+                            <p>特色服务：</p>
+                            <ul>
+                                <li>提供专业的宴会服务</li>
+                                <li>提供停车场</li>
+                                <li>设有家庭包间，适合家庭聚会</li>
+                            </ul>
+                            <p>顾客评价：</p>
+                            <ul>
+                                <li>“宫保鸡丁口感独特，非常好吃。” - 刘小姐</li>
+                                <li>“水煮鱼麻辣鲜香，分量足，吃得很满足。” - 陈先生</li>
+                                <li>“服务周到，环境舒适，下次还会再来。” - 马女士</li>
+                            </ul>
+                        </div>
+                        <div class="menu">
+                            <div class="menu-item">
+                                <img src="images/dish3.jpg" alt="宫保鸡丁">
+                                <div class="menu-item-content">
+                                    <h3>宫保鸡丁</h3>
+                                    <p>经典川菜，酸辣可口。</p>
+                                    <p class="price">￥30</p>
+                                    <label>数量: <input type="number" class="quantity-input" value="1" min="1" id="quantity3"></label>
+                                    <button class="add-to-cart" onclick="addToCart('宫保鸡丁', 30, 'images/dish3.jpg', document.getElementById('quantity3').value)">加入购物车</button>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <img src="images/dish4.jpg" alt="水煮鱼">
+                                <div class="menu-item-content">
+                                    <h3>水煮鱼</h3>
+                                    <p>麻辣鲜香，口感丰富。</p>
+                                    <p class="price">￥50</p>
+                                    <label>数量: <input type="number" class="quantity-input" value="1" min="1" id="quantity4"></label>
+                                    <button class="add-to-cart" onclick="addToCart('水煮鱼', 50, 'images/dish4.jpg', document.getElementById('quantity4').value)">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 五谷丰登 -->
+                <div class="shop">
+                    <div class="shop-info">
+                        <div>
+                            <h1>五谷丰登</h1>
+                            <p>地址: ZZ路ZZ号</p>
+                            <p>联系电话: 555-666-7777</p>
+                            <p>营业时间: 9:00 - 21:00</p>
+                        </div>
+                        <p class="rating">评价：★★★☆☆</p>
+                    </div>
+                    <div class="shop-content">
+                        <div class="shop-details">
+                            <p>商家详情：</p>
+                            <p>五谷丰登特色菜品包括毛血旺和辣子鸡。这些菜品以其独特的麻辣口感和丰富的香料搭配，深受食客们的追捧。无论是单人用餐还是多人聚会，这里都能满足您的味蕾需求。</p>
+                            <p>特色服务：</p>
+                            <ul>
+                                <li>提供养生餐点和素食选择</li>
+                                <li>设有儿童游乐区，适合带孩子的家庭</li>
+                                <li>提供快捷外卖服务</li>
+                            </ul>
+                            <p>顾客评价：</p>
+                            <ul>
+                                <li>“毛血旺非常正宗，麻辣鲜香，很过瘾。” - 赵先生</li>
+                                <li>“辣子鸡真的很好吃，尤其是配的辣椒非常香。” - 孙女士</li>
+                                <li>“带孩子来这里很方便，有儿童区孩子玩得很开心。” - 周先生</li>
+                            </ul>
+                        </div>
+                        <div class="menu">
+                            <div class="menu-item">
+                                <img src="images/dish5.jpg" alt="毛血旺">
+                                <div class="menu-item-content">
+                                    <h3>毛血旺</h3>
+                                    <p>麻辣鲜香的毛血旺，让你欲罢不能。</p>
+                                    <p class="price">￥90</p>
+                                    <label>数量: <input type="number" class="quantity-input" value="1" min="1" id="quantity5"></label>
+                                    <button class="add-to-cart" onclick="addToCart('毛血旺', 90, 'images/dish5.jpg', document.getElementById('quantity5').value)">加入购物车</button>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <img src="images/dish6.jpg" alt="辣子鸡">
+                                <div class="menu-item-content">
+                                    <h3>辣子鸡</h3>
+                                    <p>香脆可口的辣子鸡，是你不容错过的美味。</p>
+                                    <p class="price">￥80</p>
+                                    <label>数量: <input type="number" class="quantity-input" value="1" min="1" id="quantity6"></label>
+                                    <button class="add-to-cart" onclick="addToCart('辣子鸡', 80, 'images/dish6.jpg', document.getElementById('quantity6').value)">加入购物车</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ads">
+                <h2>广告展示</h2>
+                <div class="carousel-container">
+                    <!-- Swiper -->
+                    <div class="swiper-container carousel">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="images/banner1.jpg" alt="广告1"></div>
+                            <div class="swiper-slide"><img src="images/banner2.jpg" alt="广告2"></div>
+                            <div class="swiper-slide"><img src="images/banner3.jpg" alt="广告3"></div>
+                            <div class="swiper-slide"><img src="images/banner4.jpg" alt="广告4"></div>
+                        </div>
+                        <!-- 添加分页器 -->
+                        <div class="swiper-pagination"></div>
+                        <!-- 添加导航按钮 -->
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy;        2024 外卖网站. 版权所有.</p>
+    </footer>
+
+    <!-- 引入 Swiper 的 JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.swiper-container', {
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            effect: 'fade',  // 使用淡入淡出效果
+            fadeEffect: {
+                crossFade: true
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+
+            if (user) {
+                document.getElementById('login-link').style.display = 'none';
+                document.getElementById('register-link').style.display = 'none';
+                document.getElementById('profile-link').style.display = 'block';
+                document.getElementById('logout-link').style.display = 'block';
+            } else {
+                
+                const addToCartButtons = document.querySelectorAll('.add-to-cart');
+                addToCartButtons.forEach(button => {
+                    button.disabled = true;
+                    button.style.backgroundColor = '#ccc';
+                    button.style.cursor = 'not-allowed';
+                });
+            }
+        });
+
+        function addToCart(itemName, price, imageUrl, quantity) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const itemIndex = cart.findIndex(item => item.name === itemName);
+            if (itemIndex > -1) {
+                cart[itemIndex].quantity += parseInt(quantity);
+            } else {
+                const item = { name: itemName, price: price, image: imageUrl, quantity: parseInt(quantity) };
+                cart.push(item);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${itemName} 已加入购物车！`);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福滋味 - 菜品详情</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* 页面样式 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: url('images/background.jpg') no-repeat center center fixed; /* 背景图片 */
+            background-size: cover; /* 背景图片覆盖 */
+        }
+        header {
+            background-color: rgba(255, 111, 97, 0.9); /* 半透明背景色 */
+            padding: 10px 20px;
+            color: white;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 10px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        .container {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 1200px;
+            border: 1px solid #ddd; /* 增加边框 */
+        }
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .search-box input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .shop-header {
+            text-align: center;
+            padding: 20px;
+        }
+        .shop-header img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+            border: 1px solid #ddd; /* 增加图片边框 */
+        }
+        .shop-header h1 {
+            margin: 10px 0;
+        }
+        .shop-info {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .rating {
+            color: #ffaa00;
+            margin: 10px 0;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            flex-grow: 1;
+        }
+        .menu-item {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: 300px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            background-color: white;
+        }
+        .menu-item:hover {
+            transform: scale(1.05);
+        }
+        .menu-item img {
+            width: 100%;
+            height: auto;
+            border-bottom: 1px solid #ccc;
+        }
+        .menu-item-content {
+            padding: 15px;
+        }
+        .menu-item-content h3 {
+            margin: 0 0 10px;
+            font-size: 1.5em;
+        }
+        .menu-item-content p {
+            margin: 5px 0;
+        }
+        .menu-item-content .price {
+            color: #f76b1c;
+            font-weight: bold;
+        }
+        .menu-item-content .add-to-cart {
+            display: block;
+            margin-top: 10px;
+            background: #ff6f61;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .reviews {
+            margin: 20px;
+            padding: 20px;
+            background-color: #fff; /* 评论部分背景色 */
+            border-radius: 10px; /* 评论部分边框 */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd; /* 增加评论边框 */
+        }
+        .review-item {
+            border-top: 1px solid #ccc;
+            padding: 10px 0;
+        }
+        .review-item p {
+            margin: 5px 0;
+        }
+        footer {
+            background-color: rgba(51, 51, 51, 0.9); /* 半透明背景色 */
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            width: 100%;
+        }
+        .suggestions {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 80%;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        .suggestions div {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .suggestions div:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="menu.html">菜单</a></li>
+                <li><a href="cart.html">购物车</a></li>
+                <li><a href="my-orders.html">订单</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" placeholder="搜索商家或菜品" id="searchInput">
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+
+        <div class="shop-header">
+            <img src="images/restaurant1.jpg" alt="福滋味">
+            <h1>福滋味</h1>
+            <p>地址: XX路XX号</p>
+            <p>联系电话: 123-456-7890</p>
+        </div>
+
+        <div class="shop-info">
+            <p>营业时间: 10:00 - 22:00</p>
+            <p class="rating">评价：★★★★☆</p>
+        </div>
+
+        <main class="menu">
+            <!-- 示例菜品 -->
+            <div class="menu-item" data-name="福滋味" data-dish="麻辣香锅">
+                <a href="dish-detail.html?name=麻辣香锅&price=45&image=images/dish1.jpg&description=麻辣香锅是一道源自中国重庆的经典川菜，以其麻辣鲜香和多样的食材选择而著称。这道菜品结合了多种香料和调料，使其风味独特，成为了深受食客喜爱的美食。无论是家庭聚餐还是朋友聚会，麻辣香锅都是一个绝佳的选择。主要特点：风味：麻、辣、鲜、香；口味：微微辣、微辣、中辣、特辣、超级辣；主要食材：各种肉类、海鲜、蔬菜、豆制品；制作时间：约30分钟；分类：川菜。">
+                    <img src="images/dish1.jpg" alt="麻辣香锅">
+                    <div class="menu-item-content">
+                        <h3>麻辣香锅</h3>
+                        <p>麻辣香锅是一道源自中国重庆的经典川菜，以其麻辣鲜香和多样的食材选择而著称。</p>
+                        <p class="price">￥45</p>
+                    </div>
+                </a>
+                <button class="add-to-cart" onclick="addToCart('麻辣香锅', 45, 'images/dish1.jpg')">加入购物车</button>
+            </div>
+            <div class="menu-item" data-name="福滋味" data-dish="鱼香肉丝">
+                <a href="dish-detail.html?name=鱼香肉丝&price=30&image=images/dish2.jpg&description=鱼香肉丝是一道经典的川菜，以其独特的“鱼香味”而闻名。鱼香味是由调味品调制而成，而并非鱼的味道。这道菜色泽棕红，咸鲜酸甜兼备，是民国时期的一位川菜大厨创制的，传说灵感来自泡椒肉丝。主要特点：风味：咸、酸、辣、甜、鲜集一身；主要食材：猪里脊肉、冬笋、黑木耳、胡萝卜；制作方法：将葱、姜、蒜炒出香味，加入腌制好的猪里脊肉丝，随后加入郫县豆瓣酱炒出红油，再加入胡萝卜丝、木耳丝和青彩椒丝翻炒，最后加入调制好的鱼香汁和红彩椒丝；烹饪时间：15-30分钟；分类：川菜。">
+                    <img src="images/dish2.jpg" alt="鱼香肉丝">
+                    <div class="menu-item-content">
+                        <h3>鱼香肉丝</h3>
+                        <p>鱼香肉丝是一道经典的川菜，以其独特的“鱼香味”而闻名。</p>
+                        <p class="price">￥30</p>
+                    </div>
+                </a>
+                <button class="add-to-cart" onclick="addToCart('鱼香肉丝', 30, 'images/dish2.jpg')">加入购物车</button>
+            </div>
+            <!-- 其他菜品 -->
+        </main>
+
+        <div class="reviews">
+            <h2>用户评价</h2>
+            <div class="review-item">
+                <p><strong>用户1：</strong>菜品非常美味，服务也很好！</p>
+                <p>评价：★★★★☆</p>
+            </div>
+            <div class="review-item">
+                <p><strong>用户2：</strong>环境不错，菜品种类丰富。</p>
+                <p>评价：★★★☆☆</p>
+            </div>
+            <!-- 更多用户评价 -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 福滋味. 版权所有.</p>
+    </footer>
+
+    <script>
+        function addToCart(name, price, image) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const product = { name, price, image, quantity: 1 };
+
+            const existingProduct = cart.find(item => item.name === name);
+            if (existingProduct) {
+                existingProduct.quantity += 1;
+            } else {
+                cart.push(product);
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${name} 已加入购物车`);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const suggestions = document.getElementById('suggestions');
+            const menuItems = document.querySelectorAll('.menu-item');
+
+            searchInput.addEventListener('input', function() {
+                const query = searchInput.value.toLowerCase();
+                suggestions.innerHTML = '';
+
+                if (query.length > 0) {
+                    menuItems.forEach(function(item) {
+                        const name = item.getAttribute('data-name').toLowerCase();
+                        const dish = item.getAttribute('data-dish').toLowerCase();
+
+                        if (name.includes(query) || dish.includes(query)) {
+                            const suggestion = document.createElement('div');
+                            suggestion.textContent = name + ' - ' + dish;
+                            suggestion.addEventListener('click', function() {
+                                window.location.href = item.querySelector('a').href;
+                            });
+                            suggestions.appendChild(suggestion);
+                        }
+                    });
+                    suggestions.style.display = 'block';
+                } else {
+                    suggestions.style.display = 'none';
+                }
+            });
+
+            document.addEventListener('click', function(event) {
+                if (!searchInput.contains(event.target) && !suggestions.contains(event.target)) {
+                    suggestions.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

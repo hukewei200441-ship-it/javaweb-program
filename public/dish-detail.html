@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菜品详情</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* 页面样式 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #ff6f61;
+            padding: 10px 20px;
+            color: white;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 10px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        .dish-detail {
+            text-align: center;
+            padding: 20px;
+        }
+        .dish-detail img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+        }
+        .dish-detail h1 {
+            margin: 10px 0;
+        }
+        .dish-detail p {
+            margin: 5px 0;
+        }
+        .dish-detail .price {
+            color: #f76b1c;
+            font-weight: bold;
+        }
+        .dish-detail .add-to-cart {
+            display: block;
+            margin-top: 10px;
+            background: #ff6f61;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="menu.html">菜单</a></li>
+                <li><a href="cart.html">购物车</a></li>
+                <li><a href="my-orders.html">订单</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dish-detail">
+        <img id="dishImage" src="" alt="菜品图片">
+        <h1 id="dishName"></h1>
+        <p id="dishDescription"></p>
+        <p class="price" id="dishPrice"></p>
+        <button class="add-to-cart" id="addToCartBtn">加入购物车</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 外卖网站. 版权所有.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name');
+            const price = urlParams.get('price');
+            const image = urlParams.get('image');
+            const description = urlParams.get('description');
+
+            document.getElementById('dishName').textContent = name;
+            document.getElementById('dishPrice').textContent = `￥${price}`;
+            document.getElementById('dishImage').src = image;
+            document.getElementById('dishDescription').textContent = description;
+
+            document.getElementById('addToCartBtn').addEventListener('click', function() {
+                addToCart(name, price, image);
+            });
+
+            function addToCart(name, price, image) {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const product = { name, price, image, quantity: 1 };
+
+              
+                const existingProduct = cart.find(item => item.name === name);
+                if (existingProduct) {
+                    existingProduct.quantity += 1;
+                } else {
+                    cart.push(product);
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert(`${name} 已加入购物车`);
+            }
+        });
+    </script>
+</body>
+</html>

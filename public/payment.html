@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-image: url('images/background.jpg'); 
+            background-size: cover;
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-attachment: fixed;  
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: rgba(51, 51, 51, 0.9); 
+            color: #fff;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        main {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-group input[type="submit"] {
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        .form-group input[disabled] {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .qr-code {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+        }
+        .qr-code p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>支付页面</h1>
+    </header>
+    <main>
+        <div class="container">
+            <h2>订单支付</h2>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="address">收货地址</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">支付方式</label>
+                    <select id="payment-method" name="payment-method" required>
+                        <option value="" disabled selected>请选择支付方式</option>
+                        <option value="wechat">微信支付</option>
+                        <option value="alipay">支付宝</option>
+                    </select>
+                </div>
+                <div class="qr-code" id="wechat-qr">
+                    <img src="images/wechat-qr.png" alt="微信支付二维码">
+                    <p>请使用微信扫描二维码支付</p>
+                </div>
+                <div class="qr-code" id="alipay-qr">
+                    <img src="images/alipay-qr.png" alt="支付宝二维码">
+                    <p>请使用支付宝扫描二维码支付</p>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="提交支付" id="submit-button" disabled>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script>
+        document.getElementById('payment-method').addEventListener('change', function () {
+            const wechatQR = document.getElementById('wechat-qr');
+            const alipayQR = document.getElementById('alipay-qr');
+            const submitButton = document.getElementById('submit-button');
+            
+            wechatQR.style.display = 'none';
+            alipayQR.style.display = 'none';
+            submitButton.disabled = true;
+
+            if (this.value === 'wechat') {
+                wechatQR.style.display = 'block';
+            } else if (this.value === 'alipay') {
+                alipayQR.style.display = 'block';
+            }
+
+            // 模拟用户扫码支付的过程，5秒后启用提交按钮
+            setTimeout(() => {
+                submitButton.disabled = false;
+            }, 5000);
+        });
+
+        document.getElementById('payment-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    
+    const address = document.getElementById('address').value;
+    const paymentMethod = document.getElementById('payment-method').value;
+
+    if (address && paymentMethod && !document.getElementById('submit-button').disabled) {
+        // 保存订单到用户的订单列表
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        
+        const order = {
+            id: new Date().getTime(),
+            items: cart,
+            total: total,
+            address: address,
+            paymentMethod: paymentMethod,
+            date: new Date().toLocaleString()
+        };
+
+        user.orders = user.orders || [];
+        user.orders.push(order);
+        localStorage.setItem('currentUser', JSON.stringify(user));
+
+        // 更新本地存储中的用户数据
+        const users = JSON.parse(localStorage.getItem('users'));
+        const userIndex = users.findIndex(u => u.username === user.username);
+        users[userIndex] = user;
+        localStorage.setItem('users', JSON.stringify(users));
+
+        // 清空购物车
+        localStorage.removeItem('cart');
+
+        // 提示支付成功并跳转到我的订单页面
+        alert('支付成功！您的订单已确认。');
+        window.location.href = 'my-orders.html';
+    } else {
+        alert('请填写所有必填信息并完成支付。');
+    }
+});
+
+    </script>
+</body>
+</html>

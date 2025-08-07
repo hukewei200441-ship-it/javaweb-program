@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+                <li><a href="my-orders.html">我的订单</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="profile" style="display: none;">
+            <h2>个人中心</h2>
+            <div id="user-info"></div>
+            <button id="logoutBtn">登出</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 外卖网站. 版权所有.</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        const profileSection = document.getElementById('profile');
+
+        if (!user) {
+            alert('请先登录！');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        profileSection.style.display = 'block';
+        
+        const userInfoContainer = document.getElementById('user-info');
+        userInfoContainer.innerHTML = `
+            <p>用户名：${user.username}</p>
+            <p>邮箱：${user.email}</p>
+            <p>手机号：${user.phone}</p>
+        `;
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('currentUser');
+            alert('已登出');
+            window.location.href = 'login.html';
+        });
+    });
+    </script>
+</body>
+</html>
